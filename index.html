@@ -1,0 +1,37 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copy to clipboard</title>
+<style>
+  body {font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; display:flex; min-height:100dvh; align-items:center; justify-content:center; margin:0}
+  .card {max-width:600px; padding:24px; border:1px solid #ddd; border-radius:12px; text-align:center}
+  button {font-size:18px; padding:12px 18px; border-radius:10px; border:1px solid #ccc; cursor:pointer}
+  .ok {margin-top:12px;}
+  code {word-break:break-word}
+</style>
+<div class="card">
+  <h1>Tap to copy</h1>
+  <p id="msg">If your browser didn’t copy automatically, tap the button.</p>
+  <p><code id="text">YOUR_TEXT_HERE</code></p>
+  <button id="copyBtn">Copy</button>
+  <div id="ok" class="ok" hidden>✅ Copied!</div>
+</div>
+<script>
+  const text = "arlinesgift@gmail.com";
+  const ok = document.getElementById('ok');
+  async function doCopy() {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      ok.hidden = false;
+    } catch {}
+  }
+  // Try once on load (may be blocked without a tap)
+  doCopy();
+  document.getElementById('copyBtn').addEventListener('click', doCopy);
+  document.getElementById('text').textContent = text;
+</script>
